@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>USD/PKR Signal PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>USD/PKR Signals — 1m</h1>
+    <div class="controls">
+      <input type="file" id="fileInput" accept=".csv">
+      <button id="runBtn">Run Signals</button>
+      <label><input type="checkbox" id="playSound" checked> Play sound</label>
+      <label><input type="checkbox" id="notify" checked> Browser notifications</label>
+    </div>
+
+    <div class="config">
+      <h3>Config</h3>
+      <label>EMA fast: <input id="emaFast" type="number" value="5"></label>
+      <label>EMA slow: <input id="emaSlow" type="number" value="15"></label>
+      <label>RSI len: <input id="rsiLen" type="number" value="7"></label>
+      <label>Expiry min: <input id="expiry" type="number" value="5"></label>
+      <label>Session start: <input id="sessStart" type="time" value="09:00"></label>
+      <label>Session end: <input id="sessEnd" type="time" value="17:00"></label>
+      <label>Telegram bot token: <input id="tgToken" type="text" placeholder="optional"></label>
+      <label>Telegram chat id: <input id="tgChat" type="text" placeholder="optional"></label>
+    </div>
+
+    <div id="signalsArea">
+      <h3>Signals</h3>
+      <table id="signalsTable">
+        <thead><tr><th>Time</th><th>Signal</th><th>Price</th><th>Confidence</th><th>Expiry</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div id="metrics">
+      <h3>Backtest metrics</h3>
+      <pre id="metricsText">No run yet.</pre>
+    </div>
+
+    <div class="footer">Tip: use "Add to home screen" in Chrome menu to install this as an app on Android.</div>
+  </div>
+
+  <audio id="ping"><source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=" type="audio/wav"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
